@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B3A2D">
+  <title>La Luna | Restaurant, Fast-food &amp; Pâtisserie à Richard-Toll</title>
+  <meta name="description" content="La Luna, restaurant, fast-food et pâtisserie à Richard-Toll. Détente, rencontres, dîners débats, repas variés et desserts.">
+
+  <!-- Adresse du site (adresse provisoire Vercel, ajustee apres mise en ligne) -->
+  <link rel="canonical" href="https://la-luna.vercel.app/">
+
+  <!-- Aperçu lors du partage du lien (WhatsApp, Facebook...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="La Luna">
+  <meta property="og:title" content="La Luna | Restaurant, Fast-food &amp; Pâtisserie à Richard-Toll">
+  <meta property="og:description" content="Restaurant, fast-food et pâtisserie à Richard-Toll. Repas variés, desserts, détente et rencontres.">
+  <meta property="og:url" content="https://la-luna.vercel.app/">
+  <meta property="og:image" content="https://la-luna.vercel.app/images/lien.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Connexion anticipée aux services externes -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Première photo du hero chargée en priorité -->
+  <link rel="preload" as="image" href="images/im1-800.webp"
+        imagesrcset="images/im1-800.webp 800w, images/im1-1600.webp 1600w"
+        imagesizes="100vw" fetchpriority="high">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Notre CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Données structurées pour Google (le restaurant). Pas de note ni d'avis : les avis du site sont des exemples. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "La Luna",
+    "description": "Restaurant, fast-food et pâtisserie à Richard-Toll : repas variés, desserts, détente et rencontres.",
+    "url": "https://la-luna.vercel.app/",
+    "image": "https://la-luna.vercel.app/images/lien.jpg",
+    "hasMenu": "https://la-luna.vercel.app/menu.html",
+    "telephone": "+221773496355",
+    "email": "laluna.richardtoll@gmail.com",
+    "servesCuisine": ["Cuisine sénégalaise", "Fast-food", "Pâtisserie"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Quartier Escale",
+      "addressLocality": "Richard-Toll",
+      "addressRegion": "Saint-Louis",
+      "addressCountry": "SN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 16.4653192,
+      "longitude": -15.6958604
+    },
+    "hasMap": "https://maps.app.goo.gl/6Mmwnap3xo2xxk447",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "01:00"
+      }
+    ],
+    "sameAs": ["https://www.facebook.com/luna.la.7771"]
+  }
+  </script>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="-30% 0px -60% 0px" data-bs-smooth-scroll="true" tabindex="0">
+
+  <!-- ===== BARRE DE CONTACT (haut de page) ===== -->
+  <div class="topbar">
+    <div class="container-fluid px-lg-5 d-flex flex-wrap justify-content-center justify-content-md-between align-items-center gap-2">
+
+      <div class="topbar-info d-flex flex-wrap justify-content-center gap-2 gap-lg-4">
+        <span>
+          <i class="bi bi-telephone-fill"></i><a href="tel:+221339642063">33 964 20 63</a> / <a href="tel:+221773496355">77 349 63 55</a>
+        </span>
+        <span class="d-none d-md-inline">
+          <i class="bi bi-envelope-fill"></i><a href="mailto:laluna.richardtoll@gmail.com">laluna.richardtoll@gmail.com</a>
+        </span>
+        <span class="d-none d-md-inline">
+          <i class="bi bi-geo-alt-fill"></i>Richard-Toll, Sénégal
+        </span>
+      </div>
+
+      <div class="topbar-social">
+        <span class="topbar-social-label d-none d-sm-inline">Rejoignez-nous sur</span>
+        <a href="https://www.facebook.com/luna.la.7771" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="bi bi-facebook"></i>
+        </a>
+        <a href="https://wa.me/221773496355" class="social-icon" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <i class="bi bi-whatsapp"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top navbar-luna">
+    <div class="container-fluid px-lg-5">
+
+      <!-- Logo + écriture (à gauche) -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#accueil" aria-label="La Luna, retour à l'accueil">
+        <img src="images/logo.webp" alt="Logo du restaurant La Luna" class="logo-nav" width="62" height="62">
+        <span class="brand-text">La <span>Luna</span></span>
+      </a>
+
+      <!-- Bouton hamburger (mobile) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item nav-drop">
+            <a class="nav-link" href="#menu">Menu <i class="bi bi-chevron-down nav-drop-fleche" aria-hidden="true"></i></a>
+            <div class="nav-drop-menu" aria-label="Catégories du menu">
+              <a href="menu.html#plat-du-jour"><i class="bi bi-calendar-week" aria-hidden="true"></i>Plat du jour</a>
+              <a href="menu.html#cat-poulet"><i class="bi bi-fire" aria-hidden="true"></i>Poulet et grillades</a>
+              <a href="menu.html#cat-plats"><i class="bi bi-egg-fried" aria-hidden="true"></i>Plats</a>
+              <a href="menu.html#cat-pizzas"><i class="bi bi-pie-chart-fill" aria-hidden="true"></i>Pizzas</a>
+              <a href="menu.html#cat-burgers"><i class="bi bi-layers-fill" aria-hidden="true"></i>Burgers et shawarma</a>
+              <a href="menu.html#cat-sandwichs"><i class="bi bi-basket2" aria-hidden="true"></i>Sandwichs et autres</a>
+              <a href="menu.html#cat-boissons"><i class="bi bi-cup-straw" aria-hidden="true"></i>Boissons et glaces</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#galerie">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#avis">Avis</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Bouton Réserver : ouvre WhatsApp avec un message prêt -->
+        <a href="https://wa.me/221773496355?text=Bonjour%20La%20Luna%2C%20je%20souhaite%20r%C3%A9server%20une%20table."
+           class="btn btn-reserver mt-3 mt-lg-0" target="_blank" rel="noopener">Réserver</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== ACCUEIL (HERO) ===== -->
+  <header id="accueil" class="hero">
+
+    <!-- Diaporama en arrière-plan -->
+    <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel"
+         data-bs-ride="carousel" data-bs-interval="2500" data-bs-pause="false" aria-hidden="true">
+      <div class="carousel-inner">
+        <div class="carousel-item active hero-slide">
+          <img src="images/im1-800.webp"
+               srcset="images/im1-800.webp 800w, images/im1-1600.webp 1600w"
+               sizes="100vw" alt="" class="hero-img" fetchpriority="high">
+        </div>
+        <div class="carousel-item hero-slide">
+          <img src="images/LU1-800.webp"
+               srcset="images/LU1-800.webp 800w, images/LU1-1600.webp 1600w"
+               sizes="100vw" alt="" class="hero-img" decoding="async">
+        </div>
+        <div class="carousel-item hero-slide">
+          <img src="images/LU2-800.webp"
+               srcset="images/LU2-800.webp 800w, images/LU2-1600.webp 1600w"
+               sizes="100vw" alt="" class="hero-img" decoding="async">
+        </div>
+        <div class="carousel-item hero-slide">
+          <img src="images/LU3-800.webp"
+               srcset="images/LU3-800.webp 800w, images/LU3-1600.webp 1600w"
+               sizes="100vw" alt="" class="hero-img" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtre sombre pour la lisibilité du texte -->
+    <div class="hero-overlay"></div>
+
+    <!-- Contenu devant le diaporama -->
+    <div class="container hero-content text-center">
+      <p class="hero-badge">Restaurant · Fast-food · Pâtisserie</p>
+      <h1 class="hero-title">La <span>Luna</span></h1>
+      <p class="hero-typed"><span id="typed-text"></span><span class="typed-cursor">|</span></p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-or">Voir le menu</a>
+        <a href="#contact" class="btn btn-ghost">Nous trouver</a>
+      </div>
+    </div>
+
+    <a href="#services" class="hero-scroll" aria-label="Descendre vers les services">
+      <i class="bi bi-chevron-double-down"></i>
+    </a>
+  </header>
+
+  <!-- ===== SERVICES (data-anime : le titre et la phrase apparaissent en animation) ===== -->
+  <section id="services" class="section section-light" data-anime>
+    <div class="container">
+      <h2 class="section-title anime" style="--delai: 0s">Nos services</h2>
+      <p class="section-subtitle anime" style="--delai: 0.2s">
+        Que vous veniez pour un bon repas, une pause gourmande ou un moment entre amis,
+        La Luna vous accueille dans un cadre agréable.
+      </p>
+
+      <div class="row g-4">
+
+        <!-- Restaurant -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-egg-fried"></i></div>
+            <h3 class="service-title">Restaurant</h3>
+            <div class="service-sep"></div>
+            <p class="service-text">
+              Des repas variés préparés avec soin, à savourer dans une salle élégante et accueillante.
+            </p>
+          </article>
+        </div>
+
+        <!-- Fast-food -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-cup-straw"></i></div>
+            <h3 class="service-title">Fast-food</h3>
+            <div class="service-sep"></div>
+            <p class="service-text">
+              Des plats rapides et savoureux, pour les envies du moment, sans compromis sur le goût.
+            </p>
+          </article>
+        </div>
+
+        <!-- Pâtisserie -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-cake2"></i></div>
+            <h3 class="service-title">Pâtisserie</h3>
+            <div class="service-sep"></div>
+            <p class="service-text">
+              Desserts et douceurs pour accompagner votre repas ou pour une pause gourmande.
+            </p>
+          </article>
+        </div>
+
+        <!-- Événements -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="service-card h-100">
+            <div class="service-icon"><i class="bi bi-people"></i></div>
+            <h3 class="service-title">Événements</h3>
+            <div class="service-sep"></div>
+            <p class="service-text">
+              Détente, rencontres et dîners débats : un cadre agréable pour se retrouver et échanger.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU (vitrine : le menu complet est sur la page menu.html) ===== -->
+  <section id="menu" class="section section-dark" data-anime>
+    <div class="container">
+      <h2 class="section-title">Notre menu</h2>
+      <p class="section-subtitle">
+        Plats du jour, poulet et grillades, pizzas, burgers, shawarma, sandwichs, jus et glaces :
+        découvrez tout ce que La Luna vous propose.
+      </p>
+
+      <!-- 3 photos d'illustration (tirées de la galerie : change les noms de fichiers si tu veux d'autres photos) -->
+      <div class="row g-4">
+
+        <div class="col-12 col-md-4">
+          <figure class="menu-teaser">
+            <div class="menu-teaser-image">
+              <i class="bi bi-calendar-week menu-teaser-icone" aria-hidden="true"></i>
+              <img src="images/galerie/Thiébou Dieune.webp" alt="Thiébou dieune, plat du jour de La Luna"
+                   loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <figcaption>Plat du jour</figcaption>
+          </figure>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <figure class="menu-teaser">
+            <div class="menu-teaser-image">
+              <i class="bi bi-fire menu-teaser-icone" aria-hidden="true"></i>
+              <img src="images/galerie/Poulet pané.webp" alt="Poulet pané de La Luna"
+                   loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <figcaption>Poulet et grillades</figcaption>
+          </figure>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <figure class="menu-teaser">
+            <div class="menu-teaser-image">
+              <i class="bi bi-egg-fried menu-teaser-icone" aria-hidden="true"></i>
+              <img src="images/galerie/couscous.webp" alt="Couscous de La Luna"
+                   loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <figcaption>Plats</figcaption>
+          </figure>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="menu.html" id="voir-menu-entier" class="btn btn-or btn-grand">
+          <i class="bi bi-book me-2"></i>Voir le menu entier
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERIE ===== -->
+  <section id="galerie" class="section section-light" data-anime>
+    <div class="container">
+      <h2 class="section-title">Galerie</h2>
+      <p class="section-subtitle">
+        Plats, pâtisseries, salle et ambiance : un aperçu de l'univers de La Luna.
+      </p>
+
+      <!-- Photos générées par script.js à partir de la liste GALERIE -->
+      <div class="gallery-grid" id="galerieGrille"></div>
+
+      <div class="text-center mt-5">
+        <button type="button" class="btn btn-or" id="galerieVoirPlus">
+          <i class="bi bi-plus-circle me-2"></i>Voir plus de photos
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== À PROPOS (data-anime : l'image puis les textes apparaissent en animation) ===== -->
+  <section id="apropos" class="section section-dark" data-anime>
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Image (provisoire : im2, à remplacer par ta photo) -->
+        <div class="col-lg-6">
+          <div class="about-visuel anime anime-gauche" style="--delai: 0s">
+            <img src="images/apropos.webp" alt="Ambiance du restaurant La Luna" class="about-photo" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Texte -->
+        <div class="col-lg-6">
+          <div class="about-text">
+
+            <!-- Petit titre et grand titre : fixes, hors animation -->
+            <span class="about-eyebrow">Qui sommes-nous ?</span>
+            <h2 class="about-title">Bienvenue chez La Luna</h2>
+
+            <!-- Éléments animés : "--delai" = moment d'apparition après l'image -->
+            <p class="anime" style="--delai: 0.3s">
+              À Richard-Toll, La Luna réunit sous un même toit un restaurant, un fast-food et une
+              pâtisserie. Chez nous, on vient pour bien manger, mais aussi pour se détendre,
+              se retrouver et partager de bons moments.
+            </p>
+            <p class="anime" style="--delai: 0.5s">
+              Notre carte propose des repas variés, des plats rapides pour les envies du moment,
+              ainsi que des desserts et autres délices préparés avec soin. Déjeuner entre collègues,
+              dîner en famille ou soirée d'échange : notre salle vous accueille dans une
+              ambiance chaleureuse.
+            </p>
+
+            <ul class="about-features anime" style="--delai: 0.7s">
+              <li><i class="bi bi-check-circle-fill"></i>Repas variés</li>
+              <li><i class="bi bi-check-circle-fill"></i>Fast-food et pâtisserie</li>
+              <li><i class="bi bi-check-circle-fill"></i>Un cadre pour se détendre</li>
+              <li><i class="bi bi-check-circle-fill"></i>Rencontres et dîners débats</li>
+            </ul>
+
+            <div class="d-flex flex-wrap gap-3 anime" style="--delai: 0.85s">
+              <a href="#menu" class="btn btn-or">Découvrir le menu</a>
+              <a href="#contact" class="btn btn-ghost">Nous trouver</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AVIS CLIENTS ===== -->
+  <section id="avis" class="section section-light" data-anime>
+    <div class="container">
+      <h2 class="section-title">Avis de nos clients</h2>
+      <p class="section-subtitle">
+        Ils sont venus, ils ont goûté : voici ce qu'ils en disent.
+      </p>
+
+      <!-- Carrousel : les avis sont générés par script.js à partir de la liste AVIS -->
+      <div id="avisCarousel" class="carousel slide avis-carousel"
+           aria-label="Avis de nos clients">
+
+        <div class="carousel-inner" id="avisSlides"></div>
+
+        <!-- Flèches (ordinateur et tablette) -->
+        <button class="carousel-control-prev avis-control d-none d-md-flex" type="button"
+                data-bs-target="#avisCarousel" data-bs-slide="prev" aria-label="Avis précédent">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="carousel-control-next avis-control d-none d-md-flex" type="button"
+                data-bs-target="#avisCarousel" data-bs-slide="next" aria-label="Avis suivant">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <!-- Petits points de navigation -->
+        <div class="carousel-indicators avis-indicateurs" id="avisIndicateurs"></div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="https://www.facebook.com/luna.la.7771" class="btn btn-or" target="_blank" rel="noopener">
+          <i class="bi bi-facebook me-2"></i>Voir tous les avis sur Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INFOS PRATIQUES ET CONTACT ===== -->
+  <section id="contact" class="section section-dark" data-anime>
+    <div class="container">
+      <h2 class="section-title">Nous trouver</h2>
+      <p class="section-subtitle">
+        Venez nous rendre visite, ou écrivez-nous sur WhatsApp : nous vous répondons avec plaisir.
+      </p>
+
+      <div class="row g-4 g-lg-5">
+
+        <!-- Informations -->
+        <div class="col-lg-5">
+          <ul class="contact-liste">
+
+            <li class="contact-item">
+              <span class="contact-icone"><i class="bi bi-geo-alt-fill"></i></span>
+              <div>
+                <h3 class="contact-label">Adresse</h3>
+                <p>
+                  Quartier Escale, Richard-Toll (Sénégal)<br>
+                  En face de la Caisse de Sécurité Sociale
+                </p>
+              </div>
+            </li>
+
+            <li class="contact-item">
+              <span class="contact-icone"><i class="bi bi-clock-fill"></i></span>
+              <div>
+                <h3 class="contact-label">Horaires</h3>
+                <!-- Si les horaires changent : modifie aussi HORAIRES dans script.js, le footer (ici et dans menu.html)
+                     et les données structurées du <head> -->
+                <ul class="horaires">
+                  <li><span>Tous les jours</span><span>8h00 – 1h00 (du matin)</span></li>
+                </ul>
+                <span class="etat-ouverture" id="etatOuverture" role="status"></span>
+              </div>
+            </li>
+
+            <li class="contact-item">
+              <span class="contact-icone"><i class="bi bi-telephone-fill"></i></span>
+              <div>
+                <h3 class="contact-label">Téléphone</h3>
+                <p>
+                  <a href="tel:+221339642063">33 964 20 63</a><br>
+                  <a href="tel:+221773496355">77 349 63 55</a> (appel et WhatsApp)
+                </p>
+              </div>
+            </li>
+
+            <li class="contact-item">
+              <span class="contact-icone"><i class="bi bi-envelope-fill"></i></span>
+              <div>
+                <h3 class="contact-label">Email</h3>
+                <p><a href="mailto:laluna.richardtoll@gmail.com">laluna.richardtoll@gmail.com</a></p>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="https://wa.me/221773496355?text=Bonjour%20La%20Luna%2C%20je%20souhaite%20avoir%20des%20informations."
+               class="btn btn-or" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp me-2"></i>Écrire sur WhatsApp
+            </a>
+            <a href="https://www.facebook.com/luna.la.7771" class="btn btn-ghost" target="_blank" rel="noopener">
+              <i class="bi bi-facebook me-2"></i>Facebook
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte -->
+        <div class="col-lg-7">
+          <!-- Carte centrée sur les coordonnées exactes du restaurant (fiche Google Maps « La Luna ») -->
+          <div class="contact-carte">
+            <iframe
+              src="https://www.google.com/maps?q=16.4653192,-15.6958604&hl=fr&z=17&output=embed"
+              title="Carte : emplacement du restaurant La Luna à Richard-Toll"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <!-- Itinéraire : ouvre Google Maps avec le trajet vers le restaurant -->
+            <a href="https://www.google.com/maps/dir/?api=1&destination=16.4653192,-15.6958604"
+               class="btn btn-or" target="_blank" rel="noopener">
+              <i class="bi bi-signpost-2-fill me-2"></i>Itinéraire
+            </a>
+            <!-- Fiche Google Maps du restaurant (lien exact) -->
+            <a href="https://maps.app.goo.gl/6Mmwnap3xo2xxk447"
+               class="btn btn-ghost" target="_blank" rel="noopener">
+              <i class="bi bi-map me-2"></i>Voir sur Google Maps
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- Présentation -->
+        <div class="col-lg-4">
+          <a class="footer-marque" href="#accueil" aria-label="La Luna, retour à l'accueil">
+            <span class="brand-text">La <span>Luna</span></span>
+          </a>
+          <p class="footer-texte">
+            Restaurant, fast-food et pâtisserie à Richard-Toll. Venez vous détendre,
+            vous retrouver et savourer de bons moments.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/luna.la.7771" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://wa.me/221773496355" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-titre">Navigation</h3>
+          <ul class="footer-liens footer-nav">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-6 col-lg-3">
+          <h3 class="footer-titre">Contact</h3>
+          <ul class="footer-liens footer-infos">
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Quartier Escale, Richard-Toll</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone-fill"></i>
+              <span>
+                <a href="tel:+221339642063">33 964 20 63</a><br>
+                <a href="tel:+221773496355">77 349 63 55</a>
+              </span>
+            </li>
+            <li>
+              <i class="bi bi-envelope-fill"></i>
+              <a href="mailto:laluna.richardtoll@gmail.com">laluna.richardtoll@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Horaires -->
+        <div class="col-lg-3">
+          <h3 class="footer-titre">Horaires</h3>
+          <ul class="footer-liens footer-infos">
+            <li>
+              <i class="bi bi-clock-fill"></i>
+              <span>Tous les jours<br>8h00 – 1h00 (du matin)</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bas">
+        &copy; <span id="annee">2026</span> La Luna · Restaurant, Fast-food &amp; Pâtisserie · Richard-Toll. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VISIONNEUSE DE PHOTOS (LIGHTBOX) ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de photos" aria-hidden="true">
+    <button type="button" class="lb-close" aria-label="Fermer">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <button type="button" class="lb-nav lb-prev" aria-label="Photo précédente">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <figure class="lb-figure">
+      <img id="lbImg" class="lb-img" src="" alt="">
+      <div id="lbPlaceholder" class="lb-placeholder d-none">
+        <i class="bi bi-camera"></i>
+        <span>Photo à venir</span>
+      </div>
+      <figcaption class="lb-caption">
+        <span id="lbLegende"></span>
+        <span class="lb-compteur" id="lbCompteur"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lb-nav lb-next" aria-label="Photo suivante">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- ===== BOUTON WHATSAPP FLOTTANT ===== -->
+  <a href="https://wa.me/221773496355?text=Bonjour%20La%20Luna%2C%20je%20souhaite%20avoir%20des%20informations."
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Notre JS -->
+  <script src="script.js"></script>
+</body>
+</html>
