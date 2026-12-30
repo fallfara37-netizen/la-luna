@@ -207,31 +207,47 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ----- Transitions « reveal » automatiques (style Madipafarm) -----
-     L'en-tête apparaît dès le chargement, puis chaque section au défilement. */
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+     L'en-tête apparaît dès le chargement, puis les blocs au défilement. */
+  if ('IntersectionObserver' in window) {
     const hero = document.querySelector('.menu-hero');
     const sections = [...document.querySelectorAll('.menu-categorie')];
     const cta = document.querySelector('.menu-cta');
+    const estMobile = window.innerWidth < 768;
 
-    // En-tête : apparition automatique depuis le haut (1,8 s)
+    // En-tête : apparition automatique depuis le haut
     if (hero) {
       hero.classList.add('reveal', 'from-top');
       requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('visible')));
     }
-
-    // Sections : glissement alterné gauche / droite au défilement,
-    // rejoué dans les deux sens (en descendant comme en remontant)
-    sections.forEach((section, index) => {
-      section.classList.add('reveal', index % 2 === 0 ? 'from-left' : 'from-right');
-    });
-    if (cta) cta.classList.add('reveal', 'from-bottom');
 
     const observateur = new IntersectionObserver((entrees) => {
       entrees.forEach((entree) => {
         entree.target.classList.toggle('visible', entree.isIntersecting);
       });
     }, { rootMargin: '-10% 0px -10% 0px', threshold: 0 });
-    [...sections, cta].filter(Boolean).forEach((bloc) => observateur.observe(bloc));
+
+    if (!estMobile) {
+      // Ordinateur : glissement alterné gauche / droite par catégorie
+      sections.forEach((section, index) => {
+        section.classList.add('reveal', index % 2 === 0 ? 'from-left' : 'from-right');
+      });
+      if (cta) cta.classList.add('reveal', 'from-bottom');
+      [...sections, cta].filter(Boolean).forEach((bloc) => observateur.observe(bloc));
+    } else {
+      // Téléphone : chaque titre et chaque carte de plat s'anime en entrant à l'écran
+      const blocs = [];
+      sections.forEach((section) => {
+        const titre = section.querySelector('.menu-categorie-titre');
+        if (titre) blocs.push(titre);
+        section.querySelectorAll('.row > [class*="col"]').forEach((col) => blocs.push(col));
+      });
+      if (cta) blocs.push(cta);
+
+      blocs.forEach((bloc) => {
+        bloc.classList.add('reveal', 'from-bottom');
+        observateur.observe(bloc);
+      });
+    }
   }
 
   /* ----- Accès direct à une catégorie depuis le sous-menu (ex. menu.html#cat-pizzas) -----

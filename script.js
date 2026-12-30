@@ -62,45 +62,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const cible = document.getElementById('typed-text');
 
   if (cible) {
-    const moinsAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let indexPhrase = 0;
+    let indexLettre = 0;
+    let enEffacement = false;
 
-    if (moinsAnimations) {
-      // Pas d'animation : on affiche simplement la première phrase
-      cible.textContent = phrases[0];
-    } else {
-      let indexPhrase = 0;
-      let indexLettre = 0;
-      let enEffacement = false;
+    const animer = () => {
+      const phrase = phrases[indexPhrase];
 
-      const animer = () => {
-        const phrase = phrases[indexPhrase];
+      if (!enEffacement) {
+        indexLettre++;
+        cible.textContent = phrase.slice(0, indexLettre);
 
-        if (!enEffacement) {
-          indexLettre++;
-          cible.textContent = phrase.slice(0, indexLettre);
-
-          if (indexLettre === phrase.length) {
-            enEffacement = true;
-            setTimeout(animer, PAUSE_FIN_PHRASE);
-            return;
-          }
-          setTimeout(animer, VITESSE_ECRITURE);
-        } else {
-          indexLettre--;
-          cible.textContent = phrase.slice(0, indexLettre);
-
-          if (indexLettre === 0) {
-            enEffacement = false;
-            indexPhrase = (indexPhrase + 1) % phrases.length;
-            setTimeout(animer, PAUSE_ENTRE_PHRASES);
-            return;
-          }
-          setTimeout(animer, VITESSE_EFFACEMENT);
+        if (indexLettre === phrase.length) {
+          enEffacement = true;
+          setTimeout(animer, PAUSE_FIN_PHRASE);
+          return;
         }
-      };
+        setTimeout(animer, VITESSE_ECRITURE);
+      } else {
+        indexLettre--;
+        cible.textContent = phrase.slice(0, indexLettre);
 
-      animer();
-    }
+        if (indexLettre === 0) {
+          enEffacement = false;
+          indexPhrase = (indexPhrase + 1) % phrases.length;
+          setTimeout(animer, PAUSE_ENTRE_PHRASES);
+          return;
+        }
+        setTimeout(animer, VITESSE_EFFACEMENT);
+      }
+    };
+
+    animer();
   }
 
   /* ========== GALERIE : FILTRES, MOSAÏQUE ET VISIONNEUSE ========== */
@@ -433,9 +426,10 @@ document.addEventListener('DOMContentLoaded', () => {
       animés automatiquement, avec un léger décalage.
   */
   const sectionsAnimees = document.querySelectorAll('[data-anime]');
-  const peuDAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const estMobile = window.innerWidth < 768;
 
-  if (sectionsAnimees.length && !peuDAnimations && 'IntersectionObserver' in window) {
+  if (sectionsAnimees.length && 'IntersectionObserver' in window) {
+    // Un seul IntersectionObserver pour tout le site, réversible dans les deux sens
     const observateur = new IntersectionObserver((entrees) => {
       entrees.forEach((entree) => {
         entree.target.classList.toggle('anime-visible', entree.isIntersecting);
@@ -443,18 +437,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { rootMargin: '-10% 0px -10% 0px', threshold: 0 });
 
     sectionsAnimees.forEach((section) => {
-      // Si la section n'a pas déjà ses éléments animés, on anime ses blocs principaux
-      if (!section.querySelector('.anime')) {
-        const conteneur = section.querySelector(':scope > .container');
-        if (conteneur) {
-          [...conteneur.children].forEach((bloc, index) => {
-            bloc.classList.add('anime');
-            bloc.style.setProperty('--delai', `${Math.min(index * 0.12, 0.5)}s`);
-          });
-        }
-      }
       section.classList.add('anime-pret'); // état « caché » de départ
-      observateur.observe(section);
+
+      if (!estMobile) {
+        // Ordinateur : animation groupée par section (comportement d'origine)
+        if (!section.querySelector('.anime')) {
+          const conteneur = section.querySelector(':scope > .container');
+          if (conteneur) {
+            [...conteneur.children].forEach((bloc, index) => {
+              bloc.classList.add('anime');
+              bloc.style.setProperty('--delai', `${Math.min(index * 0.12, 0.5)}s`);
+            });
+          }
+        }
+        observateur.observe(section);
+        return;
+      }
+
+      // Téléphone : chaque bloc/carte s'anime au moment où IL entre à l'écran
+      // (sinon, dans une section très longue, les cartes du bas s'animaient hors écran)
+      const conteneur = section.querySelector(':scope > .container');
+      const cibles = [];
+      const ajouter = (el) => { if (el && !cibles.includes(el)) cibles.push(el); };
+
+      // Descend jusqu'aux bons blocs sans jamais imbriquer deux animations
+      const collecter = (bloc) => {
+        if (!bloc || !(bloc instanceof Element)) return;
+        if (bloc.classList.contains('anime')) { ajouter(bloc); return; }
+        if (bloc.id === 'galerieGrille') {
+          [...bloc.children].forEach(ajouter);
+          return;
+        }
+        if (bloc.classList.contains('row') || bloc.querySelector('.anime')) {
+          [...bloc.children].forEach(collecter);
+          return;
+        }
+        ajouter(bloc);
+      };
+
+      section.querySelectorAll(':scope > .anime').forEach(ajouter);
+      if (conteneur) [...conteneur.children].forEach(collecter);
+
+      cibles.forEach((el) => {
+        el.classList.add('anime');
+        el.style.setProperty('--delai', '0s');
+        observateur.observe(el);
+      });
     });
   }
 });
