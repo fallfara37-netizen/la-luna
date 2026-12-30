@@ -2100,3 +2100,82 @@ body.page-menu .section-title {
     transition: none;
   }
 }
+
+/* ===== ADAPTATION TÉLÉPHONE (fonds visibles, barre contact complète, animations réactives) ===== */
+
+/* Fondus du diaporama d'accueil : 0,35 s sans le délai de 0,6 s hérité de Bootstrap */
+.hero-carousel.carousel-fade .carousel-item,
+.hero-carousel.carousel-fade .carousel-item.active.carousel-item-start,
+.hero-carousel.carousel-fade .carousel-item.active.carousel-item-end {
+  transition-property: opacity;
+  transition-duration: 0.35s;
+  transition-timing-function: ease-in-out;
+  transition-delay: 0s;
+}
+
+@media (max-width: 767.98px) {
+  /* 1. Barre de contact : tous les textes restent visibles et centrés sur téléphone */
+  .topbar {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  .topbar > .container-fluid {
+    flex-direction: column;
+    gap: 0.35rem !important;
+  }
+  .topbar-info {
+    width: 100%;
+    gap: 0.15rem 0.9rem !important;
+  }
+  .topbar-info > span {
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar-social-label {
+    opacity: 0.85;
+  }
+
+  /* 2. Photos d'arrière-plan de l'accueil : filtre moins sombre pour bien voir les photos */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(var(--green-dark-rgb), 0.35),
+      rgba(var(--green-dark-rgb), 0.62)
+    );
+  }
+  .hero-title,
+  .hero-typed {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 3. Illustration d'arrière-plan de la page Menu : filtre allégé (presque opaque avant) */
+  .menu-hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 63, 39, 0.52),
+      rgba(8, 63, 39, 0.72)
+    );
+  }
+  .menu-hero h1,
+  .menu-hero .menu-hero-texte {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  }
+  .menu-hero.reveal {
+    transition-duration: 0.8s;
+  }
+
+  /* 4. Animations au défilement : départ immédiat (plus d'attente invisible de 0,5 s) */
+  .anime-pret .anime {
+    transition-delay: 0s;
+    transition-duration: 0.45s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel.carousel-fade .carousel-item,
+  .hero-carousel.carousel-fade .carousel-item.active.carousel-item-start,
+  .hero-carousel.carousel-fade .carousel-item.active.carousel-item-end,
+  .anime-pret .anime {
+    transition: none;
+  }
+}
