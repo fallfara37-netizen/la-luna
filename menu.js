@@ -43,7 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { nom: 'Poulet grillé',                    prix: '4 000 FCFA',     image: 'poulet-grille.webp' },
         { nom: 'Bifteck',                          prix: '3 500 FCFA',     image: 'beaktek.webp' },
         { nom: 'Méchoui',                          prix: '4 000 FCFA',     image: 'mechoui.webp' },
-        { nom: 'Dibiterie viande grillée',         prix: '6 000 FCFA / kg', image: 'dibiterie.webp' }
+        { nom: 'Dibi viande',         prix: '7 000 FCFA / kg', image: 'dibiterie.webp' },
+        { nom: 'Dibi poulet',         prix: '7 500 FCFA / kg', image: 'dibiteriep.webp' }
       ]
     },
     {
