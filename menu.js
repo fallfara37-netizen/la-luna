@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { nom: 'Pizza Royal (petite)', prix: '4 000 FCFA', image: 'pizza-royal-petite.webp' },
         { nom: 'Pizza Reine (grande)', prix: '5 500 FCFA', image: 'pizza-reine-grande.webp' },
         { nom: 'Pizza Reine (petite)', prix: '3 500 FCFA', image: 'pizza-reine-petite.webp' },
-        { nom: 'Norvégienne',          prix: '1 500 FCFA', image: 'norvegienne.webp' }
+        { nom: 'Norvégienne',          prix: '1 500 FCFA', image: 'norvegienne.jpg' }
       ]
     },
     {
